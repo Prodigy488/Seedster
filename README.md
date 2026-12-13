@@ -28,6 +28,7 @@ A LimeWire-style desktop app: search, then download over BitTorrent with a built
 - **0.22.0**: posters for Movies and TV Shows (Movies is a poster wall, TV Shows is grouped by show and season). Only the cleaned-up title is looked up, on Wikipedia (films) and TVmaze (shows); posters are saved on disk and the lookup can be turned off in Settings.
 - **0.23.0**: an EQ button next to the play bar: ten-band equalizer (32 Hz to 16 kHz, plus 9 presets) for music; video is left untouched.
 - **1.0.0**: first public release (this is the app as of internal build 0.23.1).
+  It can update itself: Help → Check for updates (and a quiet check at start-up, switchable in Settings). Publish a newer GitHub release and installed copies offer it.
 - **0.23.1**: Pause all / Resume all sit on their own row on the Downloads page so no button is squeezed on a narrow window.
 - **0.18**: every download has a ▸ drop-down listing its files, on the Search tab's download box and on Downloads; double-click a song or video to play it (and the ones after it).
 - **0.17.1**: Your color button works; a clear "Play songs" button on Downloads and on the Search screen's download box shows the songs or videos inside a download and plays them.

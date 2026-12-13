@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -2620,6 +2621,8 @@ class SettingsPage(QWidget):
         self.notify_cb.setChecked(bool(win.cfg.get("notify", True)))
         self.art_cb = QCheckBox("Fetch posters for Movies and TV Shows online (sends only the title to Wikipedia / TVmaze)")
         self.art_cb.setChecked(bool(win.cfg.get("fetch_art", True)))
+        self.upd_cb = QCheckBox("Check GitHub for a new WireLime version when it starts (sends nothing about you)")
+        self.upd_cb.setChecked(bool(win.cfg.get("check_updates", True)))
         self.autostart_cb = QCheckBox("Start WireLime when I sign in to Windows")
         self.autostart_cb.setChecked(autostart_enabled())
         if autostart_command() is None:
@@ -2685,6 +2688,7 @@ class SettingsPage(QWidget):
         form.addRow("", self.tray_start)
         form.addRow("", self.notify_cb)
         form.addRow("", self.art_cb)
+        form.addRow("", self.upd_cb)
         form.addRow("", self.autostart_cb)
         form.addRow("Default download folder", row)
         self.locs = QListWidget()
@@ -2873,6 +2877,7 @@ class SettingsPage(QWidget):
         c["notify"] = self.notify_cb.isChecked()
         was_art = bool(c.get("fetch_art", True))
         c["fetch_art"] = self.art_cb.isChecked()
+        c["check_updates"] = self.upd_cb.isChecked()
         if c["fetch_art"] and not was_art:
             self.win.library.refresh()
         c["schedule"] = {"on": self.sched_on.isChecked(), "start": self.sched_from.time().toString("HH:mm"),
@@ -3418,6 +3423,7 @@ class MainWindow(QMainWindow):
             self._wd_actions[key] = a_
         helpm = self.menuBar().addMenu("&Help")
         act(helpm, "Setup wizard…", self.run_setup)
+        act(helpm, "Check for updates…", lambda: self.check_updates(True))
         act(helpm, "About WireLime", lambda: QMessageBox.about(
             self, "About WireLime",
             f"<b>WireLime {__version__}</b><br>Search torrent sites and download, in one place.<br><br>"
@@ -3592,6 +3598,53 @@ class MainWindow(QMainWindow):
     def first_run(self):
         if not self.cfg.get("setup_done"):
             QTimer.singleShot(500, self.run_setup)
+        if self.cfg.get("check_updates", True) and "WIRELIME_INSTANCE" not in os.environ:
+            QTimer.singleShot(6000, lambda: self.check_updates(False))
+
+    def check_updates(self, manual: bool):
+        """Ask GitHub whether a newer release exists. Quiet at start-up unless there is one."""
+        from . import updater
+
+        def found(info):
+            if info:
+                self.show_update(info)
+            elif manual:
+                QMessageBox.information(self, "Check for updates", f"You have the latest version ({__version__}).")
+
+        def failed(e):
+            if manual:
+                QMessageBox.warning(self, "Check for updates", f"Could not reach GitHub:\n{e}")
+
+        background(lambda: updater.check(__version__), found, failed)
+
+    def show_update(self, info: dict):
+        from . import updater
+        box = QMessageBox(self)
+        box.setWindowTitle("Update available")
+        box.setText(f"<b>WireLime {info['version']} is available</b> (you have {__version__}).")
+        if info["notes"]:
+            box.setInformativeText(info["notes"][:600])
+        install = box.addButton("Download and install" if info["url"] and sys.platform.startswith("win")
+                                else "Open download page", QMessageBox.AcceptRole)
+        box.addButton("Later", QMessageBox.RejectRole)
+        box.exec()
+        if box.clickedButton() is not install:
+            return
+        if not (info["url"] and sys.platform.startswith("win")):
+            QDesktopServices.openUrl(QUrl(info["page"]))
+            return
+        self.statusBar().showMessage("Downloading the update…")
+
+        def done(path):
+            self.statusBar().showMessage("Installing the update…", 5000)
+            subprocess.Popen([path, "-s1"], close_fds=True)
+            self.quit_app()
+
+        def failed(e):
+            self.statusBar().clearMessage()
+            QMessageBox.warning(self, "Update", f"The update could not be installed:\n{e}")
+
+        background(lambda: updater.download(info), done, failed)
 
     def run_setup(self):
         SetupWizard(self).exec()
