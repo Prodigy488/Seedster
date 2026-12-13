@@ -1112,7 +1112,12 @@ def video(out_path: str) -> None:
     rec.setMediaFormat(mf)
     rec.setOutputLocation(QUrl.fromLocalFile(out_path))
     rec.setVideoFrameRate(FPS)
-    rec.setQuality(QMediaRecorder.Quality.VeryHighQuality)
+    if os.environ.get("WL_WEB"):                       # a small copy that can live in the git repo and play inline
+        rec.setEncodingMode(QMediaRecorder.EncodingMode.AverageBitRateEncoding)
+        rec.setVideoBitRate(3_000_000)
+        rec.setAudioBitRate(128_000)
+    else:
+        rec.setQuality(QMediaRecorder.Quality.VeryHighQuality)
     rec.errorOccurred.connect(lambda e, s: print("recorder error:", s, flush=True))
     total_frames = int(DURATION * FPS)
     chunk = 1024
