@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from wirelime import eq  # noqa: E402
+from seedster import eq  # noqa: E402
 
 RATE = 44100
 

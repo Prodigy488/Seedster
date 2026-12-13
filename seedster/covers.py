@@ -2,7 +2,7 @@
 
 Only the cleaned-up title (and year) of a movie, or the name of a show, is sent: movies go to Wikipedia's search,
 shows to TVmaze. No account or key is needed and nothing else about you or your files is sent. Pictures are saved in
-WireLime's own folder so each is fetched once, and the whole thing can be turned off in Settings."""
+Seedster's own folder so each is fetched once, and the whole thing can be turned off in Settings."""
 from __future__ import annotations
 
 import hashlib
@@ -13,7 +13,7 @@ import time
 import urllib.parse
 import urllib.request
 
-UA = "WireLime/0.22 (desktop torrent client; one-off poster lookups; https://github.com/)"
+UA = "Seedster/0.22 (desktop torrent client; one-off poster lookups; https://github.com/)"
 _QUALITY = re.compile(
     r"\b(2160p|1080p|1080i|720p|480p|4k|uhd|bluray|blu-ray|bdrip|brrip|webrip|web-dl|webdl|hdrip|hdtv|dvdrip|dvdscr|remux|"
     r"x264|x265|h264|h265|hevc|xvid|divx|aac|ac3|dts|hdr|10bit|extended|unrated|remastered|proper|repack|multi|"

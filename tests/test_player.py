@@ -9,8 +9,8 @@ from PySide6.QtCore import Qt
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from wirelime import sources  # noqa: E402
-from wirelime.engine import playable_pool  # noqa: E402
+from seedster import sources  # noqa: E402
+from seedster.engine import playable_pool  # noqa: E402
 
 
 def f(i, path, size=1000, pad=False):
@@ -35,7 +35,7 @@ class PoolTests(unittest.TestCase):
 class PickerTests(unittest.TestCase):
     def test_double_click_plays_that_track_and_the_rest(self):
         from PySide6.QtWidgets import QApplication
-        from wirelime.playerui import TrackPicker
+        from seedster.playerui import TrackPicker
         app = QApplication.instance() or QApplication([])
         pool = [f(i, f"Band\\Album {a}\\0{i} t.mp3") for a in (1, 2) for i in (1, 2)]
         pool = [dict(p, index=n) for n, p in enumerate(pool)]

@@ -7,7 +7,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from wirelime import sources  # noqa: E402
+from seedster import sources  # noqa: E402
 
 RSS = b"""<?xml version="1.0"?>
 <rss xmlns:torznab="http://torznab.com/schemas/2015/feed"><channel>
@@ -76,7 +76,7 @@ class SourceTests(unittest.TestCase):
         self.assertTrue(res[1].link.startswith("magnet:?xt=urn:btih:" + "cd" * 20))
 
     def test_health_stars(self):
-        from wirelime.sources import health_stars
+        from seedster.sources import health_stars
         self.assertIsNone(health_stars(None, None))
         self.assertEqual([health_stars(s, 0) for s in (0, 1, 5, 20, 100, 500)], [0, 1, 2, 3, 4, 5])
         self.assertEqual(health_stars(20, 200), 2)  # swamped swarm loses a star

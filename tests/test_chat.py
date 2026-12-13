@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from wirelime import chat
+from seedster import chat
 
 
 class FakeDht:
@@ -122,7 +122,7 @@ class SpectrumTests(unittest.TestCase):
     def test_a_tone_lights_the_matching_band_and_silence_does_not(self):
         import math
         from array import array
-        from wirelime.visualizer import Spectrum
+        from seedster.visualizer import Spectrum
         sp = Spectrum(32)
         pcm = array("h", [int(12000 * math.sin(2 * math.pi * 1000 * i / 44100)) for i in range(2048)])
         sp.feed(pcm.tobytes(), "h", 1, 44100)
@@ -139,7 +139,7 @@ class SpectrumTests(unittest.TestCase):
 
 class ColorTests(unittest.TestCase):
     def test_clean_and_readable(self):
-        from wirelime import chat
+        from seedster import chat
         self.assertEqual(chat.clean_color("#A6E22E"), "#a6e22e")
         for bad in ("red", "#12345", "#12345g", "javascript:1", "#1234567", ""):
             self.assertEqual(chat.clean_color(bad), "")
@@ -150,7 +150,7 @@ class ColorTests(unittest.TestCase):
         self.assertEqual(chat.readable("nope", dark), "")
 
     def test_color_travels_with_message(self):
-        from wirelime import chat
+        from seedster import chat
         class B:
             def dht_get(self, *a): pass
             def dht_put(self, *a): self.last = a[2]

@@ -1,8 +1,8 @@
 """Ready-made sites that can be added with one click.
 
-Only sites that were checked to work with an app like WireLime are listed.  Many popular
+Only sites that were checked to work with an app like Seedster are listed.  Many popular
 indexers block apps with bot protection; for those, use the Prowlarr or Jackett presets in
-the Add site dialog.  WireLime is content-neutral: only download what you have the right to.
+the Add site dialog.  Seedster is content-neutral: only download what you have the right to.
 """
 from __future__ import annotations
 

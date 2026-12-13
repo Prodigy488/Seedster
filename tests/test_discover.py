@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from wirelime import discover, sources  # noqa: E402
+from seedster import discover, sources  # noqa: E402
 
 ROWS = ("<table>" + "".join(
     f'<tr><td><a href="magnet:?xt=urn:btih:{"%040x" % (i + 1)}&dn=Linux+{i}">Linux ISO {i}</a></td>'

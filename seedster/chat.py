@@ -1,7 +1,7 @@
 """A global chat room with no server.
 
 The room is a set of small shared "mailboxes" stored in the BitTorrent DHT (BEP 44 mutable items) that every
-WireLime can read and write. Messages are tiny JSON lists. Mailboxes are split by 10-minute time bucket and by
+Seedster can read and write. Messages are tiny JSON lists. Mailboxes are split by 10-minute time bucket and by
 shard, so a busy room spreads over several of them. Nothing here is private, signed per person or moderated:
 it is a public, best-effort room, and the app says so.
 """
@@ -15,7 +15,7 @@ import threading
 import time
 from functools import lru_cache
 
-ROOM = "wirelime-global-v1"
+ROOM = "seedster-global-v1"
 SHARDS = 4                 # mailboxes per time bucket
 BUCKET = 600               # seconds of chat per bucket
 HISTORY = 3 * BUCKET       # how far back messages are shown

@@ -1,19 +1,29 @@
-"""Persistent settings stored in %APPDATA%\\WireLime\\config.json."""
+"""Persistent settings stored in %APPDATA%\\Seedster\\config.json."""
 from __future__ import annotations
 
 import copy
 import json
 import os
+import shutil
 import uuid
 from pathlib import Path
 
 from . import APP_NAME
 
 
+LEGACY_NAME = "WireLime"       # this app's name before 1.0.0 was renamed; its settings are carried over once
+
+
 def app_dir() -> Path:
     base = os.environ.get("APPDATA")
     root = Path(base) if base else Path.home() / ".config"
     d = root / APP_NAME
+    old = root / LEGACY_NAME
+    if not d.exists() and old.is_dir():          # first run after the rename: keep the user's settings and state
+        try:
+            shutil.copytree(old, d)
+        except OSError:
+            pass
     d.mkdir(parents=True, exist_ok=True)
     return d
 

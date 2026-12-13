@@ -5,7 +5,7 @@ import os
 import sys
 
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
-RUN_NAME = "WireLime"
+RUN_NAME = "Seedster"
 
 
 def parse_hhmm(text: str, default: int = 0) -> int:
@@ -30,7 +30,7 @@ def in_window(now: int, start: int, end: int) -> bool:
 
 
 WHEN_DONE = {
-    "close": "Close WireLime",
+    "close": "Close Seedster",
     "sleep": "Put the PC to sleep",
     "hibernate": "Hibernate the PC",
     "shutdown": "Shut down the PC",
@@ -38,9 +38,9 @@ WHEN_DONE = {
 
 
 def power_command(kind: str) -> list[str] | None:
-    """The Windows command for a when-done action, or None for ones WireLime handles itself."""
+    """The Windows command for a when-done action, or None for ones Seedster handles itself."""
     if kind == "shutdown":
-        return ["shutdown", "/s", "/t", "10", "/c", "WireLime: all downloads are finished"]
+        return ["shutdown", "/s", "/t", "10", "/c", "Seedster: all downloads are finished"]
     if kind == "hibernate":
         return ["shutdown", "/h"]
     if kind == "sleep":
@@ -68,8 +68,25 @@ def autostart_enabled() -> bool:
         return False
 
 
+def migrate_autostart() -> None:
+    """The renamed app takes over a start-up entry the old name had, so the user's choice carries over."""
+    if os.name != "nt" or not getattr(sys, "frozen", False):
+        return
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE | winreg.KEY_QUERY_VALUE) as k:
+            try:
+                winreg.QueryValueEx(k, "WireLime")
+            except FileNotFoundError:
+                return
+            winreg.DeleteValue(k, "WireLime")
+    except OSError:
+        return
+    set_autostart(True)
+
+
 def set_autostart(on: bool) -> bool:
-    """Add or remove WireLime from the current user's start-up list. False if it could not be done."""
+    """Add or remove Seedster from the current user's start-up list. False if it could not be done."""
     if os.name != "nt":
         return False
     import winreg

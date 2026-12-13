@@ -15,10 +15,10 @@ import tempfile
 import urllib.request
 from urllib.parse import urlparse
 
-REPO = "Prodigy488/WireLime"
+REPO = "Prodigy488/Seedster"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
 PAGE = f"https://github.com/{REPO}/releases/latest"
-UA = "WireLime-update-check"
+UA = "Seedster-update-check"
 
 
 def parse_version(text: str) -> tuple:
@@ -33,7 +33,7 @@ def is_newer(latest: str, current: str) -> bool:
 
 
 def pick_asset(assets: list[dict], platform: str | None = None) -> dict | None:
-    """The installer for this platform: WireLime-Setup.exe on Windows, the tar.gz on Linux."""
+    """The installer for this platform: Seedster-Setup.exe on Windows, the tar.gz on Linux."""
     platform = platform or sys.platform
     for a in assets or []:
         name = (a.get("name") or "").lower()
@@ -74,7 +74,7 @@ def download(info: dict, progress=None) -> str:
     """Fetch the installer to a temp folder and verify it. Returns the file path."""
     if not info.get("url"):
         raise RuntimeError("This release has no installer for your system.")
-    folder = tempfile.mkdtemp(prefix="wirelime-update-")
+    folder = tempfile.mkdtemp(prefix="seedster-update-")
     path = os.path.join(folder, os.path.basename(info["name"]) or "update.bin")
     req = urllib.request.Request(info["url"], headers={"User-Agent": UA})
     h = hashlib.sha256()

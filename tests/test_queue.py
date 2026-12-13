@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import libtorrent as lt  # noqa: E402
 
-from wirelime.engine import Engine  # noqa: E402
+from seedster.engine import Engine  # noqa: E402
 from tests.test_staging import make_multi_torrent, wait  # noqa: E402
 
 

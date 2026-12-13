@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import libtorrent as lt  # noqa: E402
 
-from wirelime.engine import Engine  # noqa: E402
+from seedster.engine import Engine  # noqa: E402
 from tests.test_staging import make_multi_torrent, wait  # noqa: E402
 
 
@@ -143,7 +143,7 @@ class StreamTest(unittest.TestCase):
 
     def test_unknown_stream_is_404(self):
         e = self.engine(36913, "x")
-        from wirelime.stream import StreamServer
+        from seedster.stream import StreamServer
         srv = StreamServer(e)
         conn = http.client.HTTPConnection(f"127.0.0.1:{srv.port}", timeout=5)
         conn.request("GET", "/s/deadbeef/0/x.mkv")
@@ -220,7 +220,7 @@ class GuardTest(StreamTest):
 
 class TrackerTest(unittest.TestCase):
     def test_magnets_get_open_trackers_without_duplicates(self):
-        from wirelime.engine import Engine, PUBLIC_TRACKERS
+        from seedster.engine import Engine, PUBLIC_TRACKERS
         magnet = ("magnet:?xt=urn:btih:" + "ab" * 20 + "&tr=" + PUBLIC_TRACKERS[0].replace(":", "%3A").replace("/", "%2F"))
         atp = Engine._with_trackers(lt.parse_magnet_uri(magnet))
         self.assertEqual(sorted(atp.trackers), sorted(PUBLIC_TRACKERS))

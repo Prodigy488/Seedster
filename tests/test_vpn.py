@@ -4,8 +4,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from wirelime import vpn  # noqa: E402
-from wirelime.automation import in_window, parse_hhmm, power_command  # noqa: E402
+from seedster import vpn  # noqa: E402
+from seedster.automation import in_window, parse_hhmm, power_command  # noqa: E402
 
 
 class VpnTests(unittest.TestCase):

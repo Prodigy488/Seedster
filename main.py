@@ -1,4 +1,4 @@
-"""WireLime entry point."""
+"""Seedster entry point."""
 import os
 import sys
 
@@ -7,12 +7,12 @@ from PySide6.QtGui import QIcon
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication
 
-from wirelime import APP_NAME, config
-from wirelime.app import MainWindow, resource_path
-from wirelime.engine import Engine
+from seedster import APP_NAME, config
+from seedster.app import MainWindow, resource_path
+from seedster.engine import Engine
 
-# WIRELIME_INSTANCE lets tests run a second copy next to a real one.
-SERVER_NAME = os.environ.get("WIRELIME_INSTANCE", "WireLime-single-instance")
+# SEEDSTER_INSTANCE lets tests run a second copy next to a real one.
+SERVER_NAME = os.environ.get("SEEDSTER_INSTANCE", "Seedster-single-instance")
 
 
 def forward_to_running_instance(args: list[str]) -> bool:
@@ -55,10 +55,12 @@ def main() -> int:
     if forward_to_running_instance(args):
         return 0
 
-    icon = resource_path("assets/wirelime.ico")
+    icon = resource_path("assets/seedster.ico")
     if icon.exists():
         app.setWindowIcon(QIcon(str(icon)))
 
+    from seedster.automation import migrate_autostart
+    migrate_autostart()
     cfg = config.load()
     engine = Engine(cfg["engine"], config.app_dir() / "state", config.default_save_path())
     win = MainWindow(cfg, engine)

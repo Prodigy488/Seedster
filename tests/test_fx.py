@@ -6,8 +6,8 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 class FxTests(unittest.TestCase):
     def test_every_holiday_theme_has_a_known_animation_and_two_colours(self):
-        from wirelime.fx import KINDS
-        from wirelime.themes import THEMES
+        from seedster.fx import KINDS
+        from seedster.themes import THEMES
         holiday = {n: t for n, t in THEMES.items() if t.get("holiday")}
         self.assertGreaterEqual(len(holiday), 8)
         for n, t in holiday.items():
@@ -19,7 +19,7 @@ class FxTests(unittest.TestCase):
         from PySide6.QtGui import QImage, QPainter
         from PySide6.QtWidgets import QApplication
         QApplication.instance() or QApplication([])
-        from wirelime.fx import KINDS, Fx
+        from seedster.fx import KINDS, Fx
         for kind in KINDS:
             fx = Fx(kind, seed=1)
             fx.resize(800, 500)

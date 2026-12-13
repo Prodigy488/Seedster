@@ -1,4 +1,4 @@
-"""WireLime's built-in player: a play bar for music and a window for video, plus the track chooser."""
+"""Seedster's built-in player: a play bar for music and a window for video, plus the track chooser."""
 from __future__ import annotations
 
 import os
@@ -518,7 +518,7 @@ class VideoWindow(QWidget):
     def __init__(self, ui):
         super().__init__(ui.win, Qt.Window)
         self.ui = ui
-        self.setWindowTitle("WireLime — Now playing")
+        self.setWindowTitle("Seedster — Now playing")
         self.resize(960, 600)
         self.setObjectName("videowin")
         self.lay = QVBoxLayout(self)

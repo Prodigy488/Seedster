@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from wirelime import library, tags  # noqa: E402
+from seedster import library, tags  # noqa: E402
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"x" * 300
 

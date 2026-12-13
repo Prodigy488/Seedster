@@ -16,18 +16,18 @@ jobs:
       - run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt pyinstaller
-          pyinstaller --noconfirm --clean --windowed --name WireLime \
+          pyinstaller --noconfirm --clean --windowed --name Seedster \
             --add-data "assets:assets" \
             --exclude-module tkinter --exclude-module PySide6.QtWebEngineCore \
             --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuick \
             --exclude-module PySide6.Qt3DCore main.py
-          cp assets/wirelime.png dist/WireLime/
-          tar -C dist -czf WireLime-linux-x86_64.tar.gz WireLime
+          cp assets/seedster.png dist/Seedster/
+          tar -C dist -czf Seedster-linux-x86_64.tar.gz Seedster
       - uses: actions/upload-artifact@v4
         with:
-          name: WireLime-linux
-          path: WireLime-linux-x86_64.tar.gz
+          name: Seedster-linux
+          path: Seedster-linux-x86_64.tar.gz
       - if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: WireLime-linux-x86_64.tar.gz
+          files: Seedster-linux-x86_64.tar.gz

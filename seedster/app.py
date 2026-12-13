@@ -1,4 +1,4 @@
-"""WireLime main window and dialogs (PySide6)."""
+"""Seedster main window and dialogs (PySide6)."""
 from __future__ import annotations
 
 import os
@@ -511,8 +511,8 @@ class StreamDialog(QDialog):
             self.win.player_ui.play(self.tid, self._files_to_play(), self.url, self.keep, self.save_path,
                                     self.name.text() or self.title)
             self.win.statusBar().showMessage(
-                "Playing in WireLime. " + ("It keeps downloading in Downloads." if self.keep else
-                                           "Nothing is saved: it's deleted when you stop it or close WireLime."), 15000)
+                "Playing in Seedster. " + ("It keeps downloading in Downloads." if self.keep else
+                                           "Nothing is saved: it's deleted when you stop it or close Seedster."), 15000)
             self.accept()
             return
         try:
@@ -523,7 +523,7 @@ class StreamDialog(QDialog):
                               f"with Open Network Stream):\n{self.url}")
         self.win.statusBar().showMessage(
             f"Streaming in {how}. " + ("It keeps downloading in Downloads." if self.keep else
-                                      "Nothing is saved: it's deleted when you stop it or close WireLime."), 15000)
+                                      "Nothing is saved: it's deleted when you stop it or close Seedster."), 15000)
         self.accept()
 
     def done(self, result: int):
@@ -580,7 +580,7 @@ class LinkDialog(QDialog):
 PRESETS = [
     # (label, type, url, options, help)
     ("Any website (auto-detect)", "auto", "", {},
-     "Just paste the site's address (like https://site.example) and press OK. WireLime finds the site's "
+     "Just paste the site's address (like https://site.example) and press OK. Seedster finds the site's "
      "search by itself and checks it works. If you already have a search results address, use "
      "{query} where the search word goes. Works on sites that don't block apps."),
     ("Prowlarr (on this PC)", "json",
@@ -687,7 +687,7 @@ class SourceDialog(QDialog):
                 for k, w in self.f.items():
                     if not w.text().strip():
                         w.setText(opts.get(k, ""))
-        self.url.setPlaceholderText("Just the site's address (https://site.example) — WireLime finds the search")
+        self.url.setPlaceholderText("Just the site's address (https://site.example) — Seedster finds the search")
         for w in self.f.values():
             self.form.setRowVisible(w, kind == "json" and self.show_map.isChecked())
         self.form.setRowVisible(self.show_map, kind == "json")
@@ -843,14 +843,14 @@ class CatalogDialog(QDialog):
         self.table.setFixedHeight(46 * max(len(CATALOG), 1) + 40)
 
         self.address = QLineEdit()
-        self.address.setPlaceholderText("Or paste any site's address, e.g. https://site.example — WireLime sets up the search")
+        self.address.setPlaceholderText("Or paste any site's address, e.g. https://site.example — Seedster sets up the search")
         add_addr = QPushButton("Add this site")
         add_addr.clicked.connect(self._add_address)
         addr_row = QHBoxLayout()
         addr_row.addWidget(self.address, 1)
         addr_row.addWidget(add_addr)
         blocked = QLabel("Sites that block apps (1337x, RARBG-style trackers…) can't be searched directly. "
-                         "Add Prowlarr or Jackett under “Add your own site” and WireLime can search them through it.")
+                         "Add Prowlarr or Jackett under “Add your own site” and Seedster can search them through it.")
         blocked.setObjectName("muted")
         blocked.setWordWrap(True)
         self.msg = QLabel("")
@@ -917,7 +917,7 @@ class CatalogDialog(QDialog):
 
 # ------------------------------------------------------------------ pages
 class FilterPanel(QWidget):
-    """A coloured title bar over a short list, like the Media / Artist boxes in LimeWire."""
+    """A coloured title bar over a short list, like the filter boxes in the old file-sharing clients."""
 
     def __init__(self, title: str):
         super().__init__()
@@ -1019,7 +1019,7 @@ class SearchPage(QWidget):
         for c, w in ((1, 110), (2, 80), (3, 80), (4, 60), (5, 60), (6, 100)):
             self.table.setColumnWidth(c, w)
             h.setSectionResizeMode(c, QHeaderView.Interactive)
-        h.moveSection(6, 0)  # quality stars first, like LimeWire
+        h.moveSection(6, 0)  # quality stars first, like the old clients
         self.table.setSortingEnabled(True)
         self.table.sortByColumn(4, Qt.DescendingOrder)     # most seeders first, always
         self.shown, self.adult_hidden = 0, 0
@@ -1380,8 +1380,8 @@ class VpnDialog(QDialog):
         self.win = win
         self.setWindowTitle("VPN")
         self.setMinimumWidth(540)
-        intro = QLabel("WireLime looks for the VPNs installed on this PC. Pick yours to switch it on or off from here, and "
-                       "the VPN: on / off light in the bottom bar shows whether one is connected. WireLime never sees your "
+        intro = QLabel("Seedster looks for the VPNs installed on this PC. Pick yours to switch it on or off from here, and "
+                       "the VPN: on / off light in the bottom bar shows whether one is connected. Seedster never sees your "
                        "VPN password; it only presses the VPN's own connect and disconnect.")
         intro.setWordWrap(True)
         self.combo = QComboBox()
@@ -1630,7 +1630,7 @@ class SetupWizard(QDialog):
     def __init__(self, win: "MainWindow"):
         super().__init__(win)
         self.win = win
-        self.setWindowTitle("Welcome to WireLime")
+        self.setWindowTitle("Welcome to Seedster")
         self.resize(660, 560)
         cfg, e = win.cfg, win.cfg["engine"]
         s = win.settings_page
@@ -1653,13 +1653,13 @@ class SetupWizard(QDialog):
             return lay
 
         # 1 welcome
-        hello = QLabel("WireLime searches torrent sites, downloads, and streams music and video while it downloads.\n\n"
+        hello = QLabel("Seedster searches torrent sites, downloads, and streams music and video while it downloads.\n\n"
                        "This takes about a minute and covers the choices people most often want to make: where files go, "
                        "how it looks, speed limits, which sites to search, chat, and an optional PIN lock for adult "
                        "results.\n\nEverything can be changed later in Settings, and you can run this again from "
                        "Help → Setup wizard.\n\nOnly search for and download content you have the right to share.")
         hello.setWordWrap(True)
-        page("Welcome to WireLime", "", hello)
+        page("Welcome to Seedster", "", hello)
         # 2 folders
         self.folder = QLineEdit(s.folder.text())
         fb = QPushButton("Browse…")
@@ -1708,7 +1708,7 @@ class SetupWizard(QDialog):
                        ("Stop seeding after", self.seedmin), ("Alt speed: download", self.altdown),
                        ("Alt speed: upload", self.altup)):
             sf.addRow(lab, w)
-        page("Speed and queue", "Limits keep WireLime from using all of your connection. The rest of your "
+        page("Speed and queue", "Limits keep Seedster from using all of your connection. The rest of your "
              "downloads wait in a queue. “Alt speed” is a slower mode you switch on from the status bar.", sf)
         # 5 sites
         self.sites = QListWidget()
@@ -1728,7 +1728,7 @@ class SetupWizard(QDialog):
         self.nick.setPlaceholderText("Pick a nickname")
         self.join = QCheckBox("Join the global chat now")
         self.join.setChecked(bool(cfg.get("chat", {}).get("joined", False)))
-        page("Global chat", "A public room for everyone using WireLime, with no server. It isn't moderated or private, "
+        page("Global chat", "A public room for everyone using Seedster, with no server. It isn't moderated or private, "
              "so don't share personal details. Joining shares your address with the BitTorrent network, just like "
              "downloading does. It's fine to skip this.", QLabel("Nickname"), self.nick, self.join)
         # 7 adult lock
@@ -1744,11 +1744,11 @@ class SetupWizard(QDialog):
         why = QLabel("A PIN is already set. Change or remove it in Settings." if already else "")
         why.setWordWrap(True)
         page("Adult content lock", "Adult results are already kept out of normal searches. A PIN also stops anyone "
-             "else on this PC from turning them on: it asks for the PIN each time WireLime starts and you open the "
+             "else on this PC from turning them on: it asks for the PIN each time Seedster starts and you open the "
              "Adult category. Write the PIN down; it can't be recovered. It's a household lock, not strong security.",
              self.lock_on, self.pinform, why)
         # 8 finish
-        dflt = QPushButton("Make WireLime my default torrent app…")
+        dflt = QPushButton("Make Seedster my default torrent app…")
         dflt.clicked.connect(s._default_app)
         fin = QLabel("That's everything. Tips:\n• Paste a magnet link into the search box, or press Ctrl+L.\n"
                      "• Double-click a download to open its folder.\n• Right-click a download for queue, speed "
@@ -2274,7 +2274,7 @@ class DownloadsPage(QWidget):
         box = QMessageBox(self)
         box.setWindowTitle("Remove download")
         box.setIcon(QMessageBox.Question)
-        box.setText(f"Remove {len(ids)} download(s) from WireLime?")
+        box.setText(f"Remove {len(ids)} download(s) from Seedster?")
         cb = QCheckBox("Also delete the downloaded data from my disk")
         cb.setChecked(unfinished)
         box.setCheckBox(cb)
@@ -2342,7 +2342,7 @@ class DownloadsPage(QWidget):
             self.win.remember_folder(d)
 
     def _play(self):
-        """Show the songs or videos inside the selected download and play them in WireLime."""
+        """Show the songs or videos inside the selected download and play them in Seedster."""
         ids = self.selected_ids()
         if not ids:
             self.win.statusBar().showMessage("Click a download first, then press Play.", 5000)
@@ -2465,7 +2465,7 @@ class SourcesPage(QWidget):
         self.table.itemChanged.connect(self._toggled)
         self.table.doubleClicked.connect(self.edit)
         self.note = QLabel(
-            "These are the sites WireLime searches. Tick a site to include it. The Internet Archive is "
+            "These are the sites Seedster searches. Tick a site to include it. The Internet Archive is "
             "built in. Click “Add site” to add your own: paste a search URL and press Test. Only search "
             "for and download content you have the right to share.")
         self.note.setObjectName("muted")
@@ -2613,7 +2613,7 @@ class SettingsPage(QWidget):
         self.animate = QCheckBox("Animate the holiday themes (snow, hearts, fireworks…)")
         self.animate.setChecked(bool(win.cfg.get("animate", True)))
         self.animate.toggled.connect(self._animate_toggled)
-        self.tray_close = QCheckBox("Keep WireLime running in the tray when I close the window")
+        self.tray_close = QCheckBox("Keep Seedster running in the tray when I close the window")
         self.tray_close.setChecked(bool(win.cfg.get("close_to_tray", False)))
         self.tray_start = QCheckBox("Start hidden in the tray")
         self.tray_start.setChecked(bool(win.cfg.get("start_in_tray", False)))
@@ -2621,13 +2621,13 @@ class SettingsPage(QWidget):
         self.notify_cb.setChecked(bool(win.cfg.get("notify", True)))
         self.art_cb = QCheckBox("Fetch posters for Movies and TV Shows online (sends only the title to Wikipedia / TVmaze)")
         self.art_cb.setChecked(bool(win.cfg.get("fetch_art", True)))
-        self.upd_cb = QCheckBox("Check GitHub for a new WireLime version when it starts (sends nothing about you)")
+        self.upd_cb = QCheckBox("Check GitHub for a new Seedster version when it starts (sends nothing about you)")
         self.upd_cb.setChecked(bool(win.cfg.get("check_updates", True)))
-        self.autostart_cb = QCheckBox("Start WireLime when I sign in to Windows")
+        self.autostart_cb = QCheckBox("Start Seedster when I sign in to Windows")
         self.autostart_cb.setChecked(autostart_enabled())
         if autostart_command() is None:
             self.autostart_cb.setEnabled(False)
-            self.autostart_cb.setToolTip("Available in the installed version of WireLime")
+            self.autostart_cb.setToolTip("Available in the installed version of Seedster")
         sc = win.cfg.get("schedule", {})
         self.sched_on = QCheckBox("Use my Alt speed limits automatically between")
         self.sched_on.setChecked(bool(sc.get("on")))
@@ -2652,7 +2652,7 @@ class SettingsPage(QWidget):
         self.vpn_btn = QPushButton("VPN: choose, turn on or off…")
         self.vpn_btn.clicked.connect(win.show_vpn)
         self.player_mode = QComboBox()
-        self.player_mode.addItems(["Inside WireLime (play bar and video window)", "My external player (VLC, mpv…)"])
+        self.player_mode.addItems(["Inside Seedster (play bar and video window)", "My external player (VLC, mpv…)"])
         self.player_mode.setCurrentIndex(0 if win.cfg.get("player_mode", "builtin") == "builtin" else 1)
         self.player_edit = QLineEdit(win.cfg.get("player", ""))
         self.player_edit.setPlaceholderText("Leave empty to use VLC, mpv or your default media player")
@@ -2667,11 +2667,11 @@ class SettingsPage(QWidget):
         self.visual.setChecked(bool(win.cfg.get("visualizer", True)))
         self.stream_instant = QCheckBox("Start playing straight away — don't wait for buffering (the player waits for data itself)")
         self.stream_instant.setChecked(bool(win.cfg.get("stream_instant", False)))
-        self.default_btn = QPushButton("Make WireLime my default torrent app…")
+        self.default_btn = QPushButton("Make Seedster my default torrent app…")
         self.default_btn.clicked.connect(self._default_app)
-        self.default_note = QLabel("Opens Windows' Default apps page. Pick WireLime for “magnet” links and for "
+        self.default_note = QLabel("Opens Windows' Default apps page. Pick Seedster for “magnet” links and for "
                                    "“.torrent” files — Windows only lets you make that choice yourself. "
-                                   "This works once WireLime is installed with its setup program.")
+                                   "This works once Seedster is installed with its setup program.")
         self.default_note.setObjectName("muted")
         self.default_note.setWordWrap(True)
         save = QPushButton("Save settings")
@@ -2762,7 +2762,7 @@ class SettingsPage(QWidget):
         form.addRow("Default app", self.default_btn)
         form.addRow("", self.default_note)
         about = QLabel(f"{APP_NAME} {__version__} · built-in torrent engine: libtorrent. "
-                       "WireLime is a download client; it does not host or index content.")
+                       "Seedster is a download client; it does not host or index content.")
         about.setObjectName("muted")
         about.setWordWrap(True)
         inner = QWidget()
@@ -2810,7 +2810,7 @@ class SettingsPage(QWidget):
         self.lock_note.setText(
             "Adult results are hidden from normal searches. Set a PIN to also stop others from showing them."
             if not lk.enabled else
-            "Adult results are unlocked until you press Lock now or close WireLime." if lk.unlocked else
+            "Adult results are unlocked until you press Lock now or close Seedster." if lk.unlocked else
             "Locked: the Adult category needs your PIN.")
 
     def _lock_set(self):
@@ -2862,7 +2862,7 @@ class SettingsPage(QWidget):
         self.lock_ui()
 
     def _default_app(self):
-        QDesktopServices.openUrl(QUrl("ms-settings:defaultapps?registeredAppUser=WireLime"))
+        QDesktopServices.openUrl(QUrl("ms-settings:defaultapps?registeredAppUser=Seedster"))
 
     def save(self):
         e = self.win.cfg["engine"]
@@ -2925,7 +2925,7 @@ class ChatPage(QWidget):
         self._sig = None
         self._n = 0
 
-        note = QLabel("A public room for everyone using WireLime, carried over the BitTorrent network with no server. "
+        note = QLabel("A public room for everyone using Seedster, carried over the BitTorrent network with no server. "
                       "It is not moderated or private: don't share personal details. Messages take 10–30 seconds to "
                       "arrive and only the last half hour is kept. Right-click a message to mute that nickname.")
         note.setWordWrap(True)
@@ -2939,7 +2939,7 @@ class ChatPage(QWidget):
         self.filter.setChecked(bool(c["filter"]))
         self.filter.toggled.connect(self._filter_changed)
         self.color_btn = QPushButton("Your color")
-        self.color_btn.setToolTip("Pick the color your messages show up in, for everyone using WireLime")
+        self.color_btn.setToolTip("Pick the color your messages show up in, for everyone using Seedster")
         self.color_btn.clicked.connect(self._pick_color)
         self.muted_btn = QPushButton()
         self.muted_btn.clicked.connect(self._manage_muted)
@@ -3424,9 +3424,9 @@ class MainWindow(QMainWindow):
         helpm = self.menuBar().addMenu("&Help")
         act(helpm, "Setup wizard…", self.run_setup)
         act(helpm, "Check for updates…", lambda: self.check_updates(True))
-        act(helpm, "About WireLime", lambda: QMessageBox.about(
-            self, "About WireLime",
-            f"<b>WireLime {__version__}</b><br>Search torrent sites and download, in one place.<br><br>"
+        act(helpm, "About Seedster", lambda: QMessageBox.about(
+            self, "About Seedster",
+            f"<b>Seedster {__version__}</b><br>Search torrent sites and download, in one place.<br><br>"
             "Only search for and download content you have the right to share."))
         self.menuBar().setNativeMenuBar(False)
 
@@ -3450,7 +3450,7 @@ class MainWindow(QMainWindow):
             self.tray = QSystemTrayIcon(QApplication.windowIcon(), self)
             self.tray.setToolTip(APP_NAME)
             tm = QMenu()
-            tm.addAction("Show WireLime", self.show_from_tray)
+            tm.addAction("Show Seedster", self.show_from_tray)
             tm.addAction("Pause all", self.pause_all)
             tm.addAction("Resume all", self.resume_all)
             tm.addSeparator()
@@ -3598,7 +3598,7 @@ class MainWindow(QMainWindow):
     def first_run(self):
         if not self.cfg.get("setup_done"):
             QTimer.singleShot(500, self.run_setup)
-        if self.cfg.get("check_updates", True) and "WIRELIME_INSTANCE" not in os.environ:
+        if self.cfg.get("check_updates", True) and "SEEDSTER_INSTANCE" not in os.environ:
             QTimer.singleShot(6000, lambda: self.check_updates(False))
 
     def check_updates(self, manual: bool):
@@ -3621,7 +3621,7 @@ class MainWindow(QMainWindow):
         from . import updater
         box = QMessageBox(self)
         box.setWindowTitle("Update available")
-        box.setText(f"<b>WireLime {info['version']} is available</b> (you have {__version__}).")
+        box.setText(f"<b>Seedster {info['version']} is available</b> (you have {__version__}).")
         if info["notes"]:
             box.setInformativeText(info["notes"][:600])
         install = box.addButton("Download and install" if info["url"] and sys.platform.startswith("win")
@@ -3637,7 +3637,8 @@ class MainWindow(QMainWindow):
 
         def done(path):
             self.statusBar().showMessage("Installing the update…", 5000)
-            subprocess.Popen([path, "-s1"], close_fds=True)
+            subprocess.Popen([path, "-s1"], close_fds=True,           # -s1: no extractor window
+                             env=dict(os.environ, SEEDSTER_QUIET="1"))   # the setup script skips its wizard and keeps the old folder
             self.quit_app()
 
         def failed(e):
@@ -3764,7 +3765,7 @@ class MainWindow(QMainWindow):
             try:
                 subprocess.Popen(cmd, creationflags=0x08000000 if os.name == "nt" else 0)
             except OSError as ex:
-                QMessageBox.warning(self, "WireLime", f"Couldn't do that: {ex}")
+                QMessageBox.warning(self, "Seedster", f"Couldn't do that: {ex}")
                 return
         if key in ("close", "shutdown"):
             self.quit_app()
@@ -3924,7 +3925,7 @@ class MainWindow(QMainWindow):
             return
         if self.cfg.get("player_mode", "builtin") == "builtin":
             self.player_ui.play(tid, queue, url, True, save_path, name)
-            self.statusBar().showMessage("Playing in WireLime.", 8000)
+            self.statusBar().showMessage("Playing in Seedster.", 8000)
         else:
             try:
                 player.play(url, name, self.cfg.get("player", ""))
@@ -3935,7 +3936,7 @@ class MainWindow(QMainWindow):
         """Play files that are already on disk (the Library tabs), the first now and the rest after it."""
         queue = [{"index": -1, "path": p, "local": True} for p in paths]
         self.player_ui.play("", queue, None, True, None, title)
-        self.statusBar().showMessage("Playing in WireLime.", 6000)
+        self.statusBar().showMessage("Playing in Seedster.", 6000)
 
     def stream_selected_download(self, tid: str):
         for st in self.engine.statuses():

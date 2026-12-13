@@ -1,6 +1,6 @@
 import unittest
 
-from wirelime.lock import AdultLock, valid_pin
+from seedster.lock import AdultLock, valid_pin
 
 
 class LockTests(unittest.TestCase):

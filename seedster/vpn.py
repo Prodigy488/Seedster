@@ -8,8 +8,8 @@ How it works, so nothing here is a surprise:
   list of installed programs.
 * **Turn on / off.**  Windows' built-in VPNs use ``rasdial``; OpenVPN GUI and several VPN apps (Mullvad, NordVPN,
   ExpressVPN, Private Internet Access, Windscribe) have a command-line switch which is run for you.  Apps with no
-  switch (WireGuard, Proton, Surfshark...) can only be *opened*; WireLime says so instead of pretending.
-* Nothing is sent anywhere and no VPN password is ever read or stored by WireLime.
+  switch (WireGuard, Proton, Surfshark...) can only be *opened*; Seedster says so instead of pretending.
+* Nothing is sent anywhere and no VPN password is ever read or stored by Seedster.
 """
 from __future__ import annotations
 
@@ -121,7 +121,7 @@ KNOWN = [
     ("Cisco AnyConnect", r"anyconnect", ("anyconnect", "cisco"), r"Cisco\Cisco AnyConnect Secure Mobility Client\vpnui.exe", None, None),
     ("GlobalProtect", r"globalprotect", ("globalprotect", "pangp"), r"Palo Alto Networks\GlobalProtect\PanGPA.exe", None, None),
 ]
-NO_SWITCH_NOTE = "This VPN has no command-line switch, so WireLime can show whether it is on but you turn it on or off in its own app."
+NO_SWITCH_NOTE = "This VPN has no command-line switch, so Seedster can show whether it is on but you turn it on or off in its own app."
 
 
 def _program_dirs() -> list[str]:

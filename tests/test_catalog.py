@@ -6,7 +6,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from wirelime import catalog, sources  # noqa: E402
+from seedster import catalog, sources  # noqa: E402
 
 
 class CatalogTests(unittest.TestCase):
@@ -91,7 +91,7 @@ class CategoryTests(unittest.TestCase):
 
 class ThemeTests(unittest.TestCase):
     def test_every_theme_builds_and_glass_is_special(self):
-        from wirelime.themes import THEMES, stylesheet, DEFAULT_THEME
+        from seedster.themes import THEMES, stylesheet, DEFAULT_THEME
         for name, t in THEMES.items():
             self.assertTrue(stylesheet(t), name)
         self.assertEqual(DEFAULT_THEME, "Black Glass")

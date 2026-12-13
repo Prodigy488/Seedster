@@ -1,4 +1,4 @@
-"""The WireLime logo: a glossy lime orb with a signal 'W' through it, plus the wordmark."""
+"""The Seedster logo: a glossy lime orb with a signal 'S' through it, plus the wordmark."""
 from __future__ import annotations
 
 import math
@@ -34,14 +34,14 @@ def draw_mark(p: QPainter, rect: QRectF) -> None:
     p.setBrush(Qt.NoBrush)
     p.setPen(QPen(QColor(255, 255, 255, 150), max(1.0, r * 0.05)))
     p.drawEllipse(c, r * 0.9, r * 0.9)
-    # the wire: a W that reads as a signal
+    # the mark: an S drawn as one flowing signal line
     w = QPainterPath()
-    x0, x1, y0, y1 = c.x() - r * 0.52, c.x() + r * 0.52, c.y() - r * 0.28, c.y() + r * 0.34
-    pts = [(x0, y0), (x0 + (x1 - x0) * 0.25, y1), (x0 + (x1 - x0) * 0.5, y0 + (y1 - y0) * 0.25),
-           (x0 + (x1 - x0) * 0.75, y1), (x1, y0)]
-    w.moveTo(*pts[0])
-    for pt in pts[1:]:
-        w.lineTo(*pt)
+    x0, x1, y0, y1 = c.x() - r * 0.36, c.x() + r * 0.36, c.y() - r * 0.50, c.y() + r * 0.50
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    w.moveTo(x1, y0 + (y1 - y0) * 0.12)
+    w.cubicTo(x1, y0 - (y1 - y0) * 0.06, x0, y0 - (y1 - y0) * 0.06, x0, y0 + (y1 - y0) * 0.28)
+    w.cubicTo(x0, my, x1, my, x1, y0 + (y1 - y0) * 0.72)
+    w.cubicTo(x1, y1 + (y1 - y0) * 0.06, x0, y1 + (y1 - y0) * 0.06, x0, y0 + (y1 - y0) * 0.88)
     pen = QPen(QColor(8, 50, 0, 90), r * 0.2, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
     p.setPen(pen)
     p.translate(0, r * 0.04)
@@ -62,7 +62,7 @@ def draw_mark(p: QPainter, rect: QRectF) -> None:
 
 
 class LogoWidget(QWidget):
-    """Orb + 'WireLime' wordmark + a small tagline."""
+    """Orb + 'Seedster' wordmark + a small tagline."""
 
     def __init__(self, width: int = 268):
         super().__init__()
@@ -132,9 +132,11 @@ class LogoWidget(QWidget):
         f2 = QFont(f1)
         f2.setWeight(QFont.Bold)
         wire = QPainterPath()
-        wire.addText(x, 36, f1, "Wire")
+        wire.setFillRule(Qt.WindingFill)        # letters whose strokes overlap must not show holes
+        wire.addText(x, 36, f1, "Seed")
         lime = QPainterPath()
-        lime.addText(x + QFontMetricsF(f1).horizontalAdvance("Wire"), 36, f2, "Lime")
+        lime.setFillRule(Qt.WindingFill)
+        lime.addText(x + QFontMetricsF(f1).horizontalAdvance("Seed"), 36, f2, "ster")
         p.setPen(Qt.NoPen)
         p.setBrush(text)
         p.drawPath(wire)

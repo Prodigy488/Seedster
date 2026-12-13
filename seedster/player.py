@@ -35,7 +35,7 @@ def play(url: str, title: str = "", custom: str = "") -> str:
         subprocess.Popen([player, url], close_fds=True)
         return Path(player).stem
     # No known player: hand a playlist to whatever Windows uses for .m3u
-    playlist = Path(tempfile.gettempdir()) / "WireLime-stream.m3u"
-    playlist.write_text(f"#EXTM3U\n#EXTINF:-1,{title or 'WireLime stream'}\n{url}\n", encoding="utf-8")
+    playlist = Path(tempfile.gettempdir()) / "Seedster-stream.m3u"
+    playlist.write_text(f"#EXTM3U\n#EXTINF:-1,{title or 'Seedster stream'}\n{url}\n", encoding="utf-8")
     os.startfile(str(playlist))  # type: ignore[attr-defined]  # Windows only
     return "your default media player"

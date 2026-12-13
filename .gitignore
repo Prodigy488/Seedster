@@ -10,3 +10,4 @@ trailer/*.log
 build/
 dist/
 *.spec
+reddit/

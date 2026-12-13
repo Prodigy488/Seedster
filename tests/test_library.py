@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from wirelime import library  # noqa: E402
+from seedster import library  # noqa: E402
 
 
 def touch(path: Path, size: int = 10 * 1024 * 1024):
@@ -64,7 +64,7 @@ if __name__ == "__main__":
 
 class CoverNameTests(unittest.TestCase):
     def test_clean_movie_names(self):
-        from wirelime import covers as c
+        from seedster import covers as c
         self.assertEqual(c.clean_movie("Dune.2021.1080p.BluRay.x264-GRP"), ("Dune", 2021))
         self.assertEqual(c.clean_movie("The Matrix (1999) [1080p]"), ("The Matrix", 1999))
         self.assertEqual(c.clean_movie("1917.2019.720p.WEBRip"), ("1917", 2019))
@@ -72,14 +72,14 @@ class CoverNameTests(unittest.TestCase):
         self.assertEqual(c.clean_movie("Toy_Story_3_720p"), ("Toy Story 3", 0))
 
     def test_parse_episode(self):
-        from wirelime import covers as c
+        from seedster import covers as c
         self.assertEqual(c.parse_episode("Breaking.Bad.S02E05.720p", []), ("Breaking Bad", 2, 5))
         self.assertEqual(c.parse_episode("Pilot", ["Lost", "Season 1"]), ("Lost", 1, 0))
         self.assertEqual(c.parse_episode("show 3x04", []), ("show", 3, 4))
 
     def test_cache_remembers_misses_and_pictures(self):
         import tempfile
-        from wirelime import covers as c
+        from seedster import covers as c
         with tempfile.TemporaryDirectory() as d:
             cc = c.CoverCache(d)
             k = c.movie_key("Dune", 2021)

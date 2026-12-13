@@ -2,7 +2,7 @@
 
 Built in: the Internet Archive.  Users can add their own sites as one of:
 
-* ``auto``  - any web page that lists torrents: WireLime finds the magnet links,
+* ``auto``  - any web page that lists torrents: Seedster finds the magnet links,
               sizes, seeders and leechers by itself (best effort)
 * ``rss``   - Torznab / RSS feeds (Jackett, Prowlarr, many trackers)
 * ``json``  - any JSON API, with field names you map yourself
@@ -25,7 +25,7 @@ from html import unescape
 
 from . import __version__
 
-UA = f"WireLime/{__version__}"
+UA = f"Seedster/{__version__}"
 
 
 class FetchError(Exception):

@@ -1,4 +1,4 @@
-"""Renders the WireLime trailer from the real app: screenshots of its own windows, animated and cut to the track.
+"""Renders the Seedster trailer from the real app: screenshots of its own windows, animated and cut to the track.
 
     python render.py stills <out_dir> <t> [<t> ...]     -> PNG frames at those times (seconds)
     python render.py video  <out.mp4>                    -> the finished trailer with the soundtrack
@@ -49,7 +49,7 @@ class Audio:
     """The soundtrack, used to drive the visuals: a spectrum per frame and a kick pulse."""
 
     def __init__(self, path: Path):
-        from wirelime.visualizer import Spectrum
+        from seedster.visualizer import Spectrum
         w = wave.open(str(path))
         self.rate, self.n = w.getframerate(), w.getnframes()
         self.pcm = array("h")
@@ -236,10 +236,10 @@ ALBUMS = [("Aurora Static", "Electric Light", ["Overture", "Night Drive", "After
 
 class Assets:
     def __init__(self):
-        from wirelime import config
-        from wirelime.app import MainWindow
-        from wirelime.engine import Engine
-        from wirelime.sources import Result
+        from seedster import config
+        from seedster.app import MainWindow
+        from seedster.engine import Engine
+        from seedster.sources import Result
         self.app = QApplication.instance() or QApplication([])
         cfg = config.load()
         cfg["engine"].update(port=36990, dht=False, save_path=TMP + "/dl")
@@ -316,8 +316,8 @@ class Assets:
 
     def build_library(self) -> None:
         """Movies, TV, Music pages filled from a real (invented) folder tree; posters and covers are generated."""
-        from wirelime import library
-        from wirelime import covers as cv
+        from seedster import library
+        from seedster import covers as cv
         w = self.win
         media = Path(TMP) / "media"
         cache = w.library.covers.cache
@@ -351,7 +351,7 @@ class Assets:
 
     def build(self) -> None:
         w = self.win
-        from wirelime.playerui import TrackPicker
+        from seedster.playerui import TrackPicker
         self.search = self.shot(w)
         # a few more search images with different rows selected, to animate the selection
         sp = w.search_page
@@ -439,7 +439,7 @@ class Assets:
             self.chat_colored.append(self.shot(w))
         # theme montage
         w.nav.setCurrentRow(0)
-        from wirelime.themes import THEMES
+        from seedster.themes import THEMES
         self.themes = {}
         for name in THEMES:
             w.apply_theme(name)
@@ -477,8 +477,8 @@ class Assets:
         self.playbar_eq = self.shot(w.player_ui.bar)
         ctl.eq_out.set_on(False)
         # the VPN window, off and on
-        from wirelime import vpn as vpnmod
-        from wirelime.app import VpnDialog
+        from seedster import vpn as vpnmod
+        from seedster.app import VpnDialog
         w.vpns = [vpnmod.Vpn("a", "Mullvad VPN", "app", ("mullvad",), ["x"], ["y"], "C:/x.exe"),
                   vpnmod.Vpn("b", "Proton VPN", "app", ("proton",), None, None, "C:/p.exe", vpnmod.NO_SWITCH_NOTE)]
         w.cfg["vpn"] = {"choice": "a"}
@@ -495,7 +495,7 @@ class Assets:
             w.nav.setCurrentRow(0)
             self.vpn_win.append(self.shot(w))
         # the logo, rendered through the real widget at any scale
-        from wirelime.logo import LogoWidget
+        from seedster.logo import LogoWidget
         self.logo = LogoWidget(300)
         self.logo.show()
         self.pump()
@@ -937,7 +937,7 @@ def scene_end(p, t, A, aud, frame, dur=6.0):
     kinetic(p, "Download. Stream. Chat.", W / 2, H / 2 + 150, 64, t, 0.7, WHITE, "c", glow=.6, stagger=0.03)
     kinetic(p, "Movies · TV · Music · Images · EQ · VPN", W / 2, H / 2 + 196, 30, t, 1.1, with_alpha(CYAN, .9), "c", stagger=0.015, rise=18)
     kinetic(p, "Only download what you have the right to share.", W / 2, H / 2 + 230, 30, t, 1.5, with_alpha(WHITE, .7), "c", stagger=0.012, rise=20)
-    kinetic(p, "WireLime for Windows", W / 2, H / 2 + 300, 34, t, 2.1, LIME, "c", stagger=0.02, rise=20)
+    kinetic(p, "Seedster for Windows", W / 2, H / 2 + 300, 34, t, 2.1, LIME, "c", stagger=0.02, rise=20)
     eq_strip(p, aud, frame, 990, 150, 0.55)
 
 

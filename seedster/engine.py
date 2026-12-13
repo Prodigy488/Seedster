@@ -1,4 +1,4 @@
-"""WireLime's built-in torrent engine, a thin wrapper around libtorrent.
+"""Seedster's built-in torrent engine, a thin wrapper around libtorrent.
 
 Handles magnet links, .torrent files, .torrent URLs and web pages that contain a
 magnet link, plus DHT, web seeds, pause/resume, rate limits and resume data so
@@ -104,7 +104,7 @@ class Engine:
                 | lt.alert.category_t.dht_notification
                 | lt.alert.category_t.stats_notification)
         self.session = lt.session({
-            "user_agent": f"WireLime/{__version__}",
+            "user_agent": f"Seedster/{__version__}",
             "alert_mask": int(mask),
             "active_downloads": -1,
             "active_seeds": -1,
@@ -587,7 +587,7 @@ class Engine:
         """Download just this file, in order, and return the URL a media player can open.
 
         With ``keep=False`` the stream is temporary: it only fetches a window ahead of where the player is,
-        lives in a cache folder, and is deleted when you stop it, remove it, or quit WireLime.
+        lives in a cache folder, and is deleted when you stop it, remove it, or quit Seedster.
         """
         h = self._find(tid)
         if not h or not h.status().has_metadata:

@@ -42,7 +42,7 @@ class AdultLock:
     def __init__(self, cfg: dict, clock=time.monotonic):
         self.cfg = cfg
         self.clock = clock
-        self.unlocked = False            # for this run only: the lock closes again when WireLime restarts
+        self.unlocked = False            # for this run only: the lock closes again when Seedster restarts
         self.fails = 0
         self.blocked_until = 0.0
 

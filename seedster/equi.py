@@ -1,7 +1,7 @@
 """The equalizer's two Qt halves: the audio path (EqOutput) and the little EQ panel (EqPopup).
 
 While the equalizer is on and music is playing, the player's own speaker output is muted and the same audio - already
-decoded and tapped by the player - is run through the filters and sent to the speakers by WireLime instead. When it is
+decoded and tapped by the player - is run through the filters and sent to the speakers by Seedster instead. When it is
 off, or for video, nothing changes at all: the player plays by itself exactly as before."""
 from __future__ import annotations
 
