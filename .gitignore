@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+release/
+shots/
+trailer/*.mp4
+trailer/*.wav
+trailer/stills/
+trailer/check/
+trailer/*.log
+build/
+dist/
+*.spec
